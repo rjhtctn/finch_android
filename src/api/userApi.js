@@ -1,12 +1,5 @@
-import client from './client'; // Ana Axios istemcimiz
+import client from './client'; 
 
-// --- Profil ve Kullanıcı Bilgileri ---
-
-/**
- * (GET /api/user/me)
- * Giriş yapmış olan kullanıcının detaylı profil bilgilerini çeker.
- * @returns {Promise<object>} - UserMeResponseDto
- */
 export const getMyProfile = async () => {
   try {
     const response = await client.get('/api/user/me');
@@ -17,12 +10,6 @@ export const getMyProfile = async () => {
   }
 };
 
-/**
- * (GET /api/user/{username})
- * Herhangi bir kullanıcının (username ile) herkese açık profil bilgilerini çeker.
- * @param {string} username - Bakılacak kullanıcının 'username'i
- * @returns {Promise<object>} - UserProfileResponseDto
- */
 export const getUserProfile = async (username) => {
   try {
     const response = await client.get(`/api/user/${username}`);
@@ -33,11 +20,6 @@ export const getUserProfile = async (username) => {
   }
 };
 
-/**
- * (GET /api/user)
- * Tüm kullanıcıların bir listesini çeker.
- * @returns {Promise<Array<object>>} - List<UserResponseDto>
- */
 export const getAllUsers = async () => {
   try {
     const response = await client.get('/api/user');
@@ -48,12 +30,6 @@ export const getAllUsers = async () => {
   }
 };
 
-/**
- * (PUT /api/user/me/profile)
- * Giriş yapmış kullanıcının profil bilgilerini (bio, location vb.) günceller.
- * @param {object} profileData - UpdateUserProfileRequestDto ( { firstName, lastName, bio, location, website } )
- * @returns {Promise<object>} - UserMeResponseDto
- */
 export const updateMyProfile = async (profileData) => {
   try {
     const response = await client.put('/api/user/me/profile', profileData);
@@ -64,11 +40,6 @@ export const updateMyProfile = async (profileData) => {
   }
 };
 
-/**
- * (DELETE /api/user/me)
- * Giriş yapmış kullanıcının hesabını siler.
- * @returns {Promise<any>} - 204 No Content
- */
 export const deleteMyAccount = async () => {
   try {
     const response = await client.delete('/api/user/me');
@@ -79,23 +50,14 @@ export const deleteMyAccount = async () => {
   }
 };
 
-// --- Resim Yükleme (FormData) ---
-
-/**
- * (PUT /api/user/me/profile-photo)
- * Giriş yapmış kullanıcının profil fotoğrafını günceller.
- * @param {File} imageFile - Cihazdan seçilen resim dosyası
- * @returns {Promise<object>} - UserMeResponseDto
- */
 export const updateProfilePhoto = async (imageFile) => {
   const formData = new FormData();
-  // Controller'daki @RequestPart("image") ile key'in ("image") eşleşmesi GEREKİR
   formData.append('image', imageFile);
 
   try {
     const response = await client.put('/api/user/me/profile-photo', formData, {
       headers: {
-        'Content-Type': 'multipart/form-data', // FormData için bu header şart
+        'Content-Type': 'multipart/form-data', 
       },
     });
     return response.data;
@@ -105,15 +67,9 @@ export const updateProfilePhoto = async (imageFile) => {
   }
 };
 
-/**
- * (PUT /api/user/me/banner-photo)
- * Giriş yapmış kullanıcının banner (kapak) fotoğrafını günceller.
- * @param {File} imageFile - Cihazdan seçilen resim dosyası
- * @returns {Promise<object>} - UserMeResponseDto
- */
 export const updateBannerPhoto = async (imageFile) => {
   const formData = new FormData();
-  formData.append('image', imageFile); // @RequestPart("image")
+  formData.append('image', imageFile);
 
   try {
     const response = await client.put('/api/user/me/banner-photo', formData, {
@@ -128,14 +84,6 @@ export const updateBannerPhoto = async (imageFile) => {
   }
 };
 
-// --- Güvenlik (Şifre/Email) ---
-
-/**
- * (PUT /api/user/me/password)
- * Giriş yapmış kullanıcının şifresini değiştirir.
- * @param {object} passwordData - ChangePasswordRequestDto ( { currentPassword, newPassword } )
- * @returns {Promise<string>} - "Password changed successfully."
- */
 export const changePassword = async (passwordData) => {
   try {
     const response = await client.put('/api/user/me/password', passwordData);
@@ -146,15 +94,8 @@ export const changePassword = async (passwordData) => {
   }
 };
 
-/**
- * (PUT /api/user/me/email)
- * Giriş yapmış kullanıcının email adresini değiştirir.
- * @param {string} email - Yeni email adresi
- * @returns {Promise<void>}
- */
 export const changeEmail = async (email) => {
   try {
-    // DTO'ya (ChangeEmailRequestDto) uyması için { email: ... } olarak gönderilir
     const response = await client.put('/api/user/me/email', { email: email });
     return response.data;
   } catch (error) {
@@ -163,13 +104,6 @@ export const changeEmail = async (email) => {
   }
 };
 
-// --- Finch (Tweet) İlişkileri ---
-
-/**
- * (GET /api/user/me/finch)
- * Giriş yapmış kullanıcının kendi finchlerini (tweetlerini) çeker.
- * @returns {Promise<Array<object>>} - List<FinchResponseDto>
- */
 export const getMyFinches = async () => {
   try {
     const response = await client.get('/api/user/me/finch');
@@ -180,12 +114,6 @@ export const getMyFinches = async () => {
   }
 };
 
-/**
- * (GET /api/user/{username}/finch)
- * Belirli bir kullanıcının finchlerini (tweetlerini) çeker.
- * @param {string} username - Bakılacak kullanıcının 'username'i
- * @returns {Promise<Array<object>>} - List<FinchResponseDto>
- */
 export const getUserFinches = async (username) => {
   try {
     const response = await client.get(`/api/user/${username}/finch`);
@@ -196,11 +124,6 @@ export const getUserFinches = async (username) => {
   }
 };
 
-/**
- * (GET /api/user/me/liked_finches)
- * Giriş yapmış kullanıcının beğendiği finchleri çeker.
- * @returns {Promise<Array<object>>} - List<FinchResponseDto>
- */
 export const getMyLikedFinches = async () => {
   try {
     const response = await client.get('/api/user/me/liked_finches');
@@ -211,14 +134,6 @@ export const getMyLikedFinches = async () => {
   }
 };
 
-// --- Takipçi / Takip Edilen ---
-
-/**
- * (GET /api/user/{username}/followers)
- * Belirli bir kullanıcının takipçilerini listeler.
- * @param {string} username - Bakılacak kullanıcının 'username'i
- * @returns {Promise<Array<object>>} - List<UserResponseDto>
- */
 export const getUserFollowers = async (username) => {
   try {
     const response = await client.get(`/api/user/${username}/followers`);
@@ -229,12 +144,6 @@ export const getUserFollowers = async (username) => {
   }
 };
 
-/**
- * (GET /api/user/{username}/following)
- * Belirli bir kullanıcının takip ettiklerini listeler.
- * @param {string} username - Bakılacak kullanıcının 'username'i
- * @returns {Promise<Array<object>>} - List<UserResponseDto>
- */
 export const getUserFollowing = async (username) => {
   try {
     const response = await client.get(`/api/user/${username}/following`);
@@ -245,11 +154,7 @@ export const getUserFollowing = async (username) => {
   }
 };
 
-/**
- * (GET /api/user/me/followers)
- * Giriş yapmış kullanıcının kendi takipçilerini listeler.
- * @returns {Promise<Array<object>>} - List<UserResponseDto>
- */
+
 export const getMyFollowers = async () => {
   try {
     const response = await client.get('/api/user/me/followers');
@@ -260,11 +165,6 @@ export const getMyFollowers = async () => {
   }
 };
 
-/**
- * (GET /api/user/me/following)
- * Giriş yapmış kullanıcının kendi takip ettiklerini listeler.
- * @returns {Promise<Array<object>>} - List<UserResponseDto>
- */
 export const getMyFollowing = async () => {
   try {
     const response = await client.get('/api/user/me/following');
@@ -275,13 +175,6 @@ export const getMyFollowing = async () => {
   }
 };
 
-// --- Gizlilik ---
-
-/**
- * (POST /api/user/set-private)
- * Giriş yapmış kullanıcının hesabını "Gizli" moda alır.
- * @returns {Promise<string>}
- */
 export const setAccountPrivate = async () => {
   try {
     const response = await client.post('/api/user/set-private');
@@ -292,11 +185,6 @@ export const setAccountPrivate = async () => {
   }
 };
 
-/**
- * (POST /api/user/set-public)
- * Giriş yapmış kullanıcının hesabını "Herkese Açık" moda alır.
- * @returns {Promise<string>}
- */
 export const setAccountPublic = async () => {
   try {
     const response = await client.post('/api/user/set-public');

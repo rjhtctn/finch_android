@@ -1,35 +1,39 @@
-import React from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
+import { useTheme } from '../hooks/useTheme';
 
 const RootNavigator = () => {
-  const { token, isLoading } = useAuth(); // AuthContext'ten state'i al
+  const colors = useTheme(); 
+  const styles = getStyles(colors); 
+  
+  const { token, isLoading } = useAuth();
 
-  // 1. Durum: Yükleniyor (Uygulama ilk açıldığında token kontrol ediliyor)
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" />
+        {}
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
 
-  // 2. Durum: Token var (Kullanıcı giriş yapmış) -> Ana Uygulamayı Göster
+  
   if (token) {
     return <AppNavigator />;
   }
 
-  // 3. Durum: Token yok (Kullanıcı giriş yapmamış) -> Giriş Ekranlarını Göster
+
   return <AuthNavigator />;
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors) => StyleSheet.create({
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: colors.background,
   },
 });
 
